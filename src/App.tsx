@@ -4,14 +4,17 @@ import { SiteHeader } from './components/layout/SiteHeader'
 import { AboutSection } from './components/sections/AboutSection'
 import { ContactSection } from './components/sections/ContactSection'
 import { HeroSection } from './components/sections/HeroSection'
+import { OpenSourceSection } from './components/sections/OpenSourceSection'
 import { ProjectsSection } from './components/sections/ProjectsSection'
 import { SkillsSection } from './components/sections/SkillsSection'
+import { CommandPalette } from './components/ui/CommandPalette'
 import { ExperienceLayer } from './components/ui/ExperienceLayer'
 import { useMotionPaused } from './hooks/useMotionPreference'
 import {
   contactMethods,
   featuredProjects,
   navigationItems,
+  openSourceContributions,
   profile,
   projectRail,
   selfHostedDemos,
@@ -52,9 +55,12 @@ function PortfolioExperience() {
               projectRail={projectRail}
               selfHostedDemos={selfHostedDemos}
             />
+            <OpenSourceSection contributions={openSourceContributions} />
             <SkillsSection skillLanes={skillLanes} />
             <ContactSection contactMethods={contactMethods} />
           </main>
+
+          <CommandPalette />
 
           <footer className="site-footer">
             <p>{profile.name}</p>

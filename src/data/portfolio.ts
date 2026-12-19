@@ -2,6 +2,7 @@ import type {
   ContactMethod,
   FeaturedProject,
   NavigationItem,
+  OpenSourceContribution,
   Profile,
   ProjectRailItem,
   SelfHostedDemos,
@@ -15,6 +16,7 @@ const linkedInUrl =
 export const navigationItems: NavigationItem[] = [
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#projects' },
+  { label: 'Open source', href: '#open-source' },
   { label: 'Stack', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -51,6 +53,69 @@ export const profile: Profile = {
 }
 
 export const featuredProjects: FeaturedProject[] = [
+  {
+    name: 'pytest-queryguard',
+    category: 'Open-source developer tool',
+    headline: 'A pytest plugin that fails tests which hide N+1 queries, for SQLAlchemy 2 and the Django ORM.',
+    context:
+      'A published Python package for teams that use SQLAlchemy 2 or Django: it watches the SQL a test sends and turns silent performance problems into failing tests, with nothing to import or configure.',
+    summary:
+      'pytest-queryguard counts the statements each test sends, recognises the N+1 pattern, enforces per-test query and time budgets and, with the opt-in index check, plans every distinct SELECT to find reads that no index serves. A failure names the offending line and suggests the fix, such as selectinload or CREATE INDEX.',
+    challenge:
+      'A test can pass while the code behind it sends 101 queries for 100 rows. The hard part was reporting this precisely enough to trust: no noise on harmless repetition, and no race conditions in the cached catalog the index check relies on.',
+    outcome:
+      'Version 1.3.0 is on PyPI with CI across Python 3.10 to 3.14 and Django 5.2 to 6.1. Running it on the test suites of other open-source projects found N+1 queries that were fixed upstream, in pretix, Galaxy, ArchiveBox and django-debug-toolbar among others.',
+    details: [
+      'N+1 detection, repeated-statement and column-reload checks, and query and time budgets for sync, async, FastAPI and Django test setups, with the call site in every message.',
+      'Opt-in missing-index check that proposes the CREATE INDEX, on PostgreSQL 16+, SQLite, MySQL and MariaDB; the database plans each distinct SELECT and the test data is left untouched.',
+      'A baseline so only new findings fail, SARIF output for GitHub code scanning with a ready GitHub Action, and record_queries() for asserting on the queries a block sent.',
+    ],
+    technologies: [
+      'Python',
+      'pytest',
+      'SQLAlchemy 2',
+      'Django',
+      'PostgreSQL',
+      'asyncpg',
+      'GitHub Actions',
+      'PyPI',
+      'mypy --strict',
+    ],
+    repositoryUrl: 'https://github.com/MaciejZiel/pytest-queryguard',
+    repositoryLabel: 'Source code',
+    repositoryNote:
+      'Install with pip install pytest-queryguard. Source, changelog, documentation and design notes are in the repository.',
+    stageLabel: 'Published package',
+    status: 'v1.3.0 on PyPI / open source',
+    year: '2026',
+    theme: 'steel',
+    visualization: 'query-log',
+    metrics: [
+      { label: 'Release', value: 'v1.3.0 on PyPI' },
+      { label: 'Quality bar', value: 'mypy --strict, coverage-gated CI' },
+      { label: 'Runs on', value: 'Python 3.10-3.14, SQLAlchemy 2, Django 5.2+' },
+    ],
+    artifactTitle: 'How a failing test is found',
+    artifactSummary:
+      'The plugin listens to SQLAlchemy events or Django’s database wrappers, groups the statements of each test, and judges them after the test body has run.',
+    artifactLanes: [
+      {
+        label: 'Collect',
+        summary: 'Every statement a test sends is recorded with the line of code that caused it.',
+        items: ['SQLAlchemy events', 'Django wrappers', 'Call sites'],
+      },
+      {
+        label: 'Judge',
+        summary: 'Repeated statements and budget overruns become readable failures.',
+        items: ['N+1 detection', 'Query budgets', 'Fix suggestions'],
+      },
+      {
+        label: 'Verify',
+        summary: 'Optionally, the database itself says whether a query reads a whole table.',
+        items: ['EXPLAIN in a savepoint', 'Missing-index hints', 'asyncpg support'],
+      },
+    ],
+  },
   {
     name: 'Undercut',
     category: 'Full-stack web service',
@@ -113,68 +178,6 @@ export const featuredProjects: FeaturedProject[] = [
         label: 'Publish',
         summary: 'Only the pages affected by the new data are purged from the cache, and opted-in users get one e-mail per round.',
         items: ['Cache tag purge', 'Post-race e-mail', 'Exactly once per user'],
-      },
-    ],
-  },
-  {
-    name: 'pytest-queryguard',
-    category: 'Open-source developer tool',
-    headline: 'A pytest plugin that fails tests which hide N+1 queries and missing indexes.',
-    context:
-      'A published Python package for teams that use SQLAlchemy 2: it watches the SQL a test sends and turns silent performance problems into failing tests.',
-    summary:
-      'pytest-queryguard counts the statements each test sends, recognises the N+1 pattern, enforces per-test query and time budgets and, with the opt-in index check, plans every distinct SELECT to find reads that no index serves. A failure names the offending line and suggests the fix, such as selectinload or CREATE INDEX.',
-    challenge:
-      'A test can pass while the code behind it sends 101 queries for 100 rows. The hard part was reporting this precisely enough to trust: no noise on harmless repetition, and no race conditions in the cached catalog the index check relies on.',
-    outcome:
-      'Version 0.4.0 is on PyPI with CI across Python 3.10 to 3.14. It adds a baseline so only new findings fail, SARIF output with a GitHub Action, per-finding ignore patterns, and the missing-index check on SQLite as well as PostgreSQL.',
-    details: [
-      'N+1 detection, repeated-statement and column-reload checks, and query and time budgets for sync, async and FastAPI test setups, with the call site in every message.',
-      'Opt-in missing-index check that proposes the CREATE INDEX and the Alembic call; on PostgreSQL 16+ it runs EXPLAIN with sequential scans off, so the test database is left untouched.',
-      'A small public API, record_queries(), for asserting on the queries a block sent. It sees only statements that go through SQLAlchemy, and the documentation lists its limits.',
-    ],
-    technologies: [
-      'Python',
-      'pytest',
-      'SQLAlchemy 2',
-      'PostgreSQL',
-      'asyncpg',
-      'GitHub Actions',
-      'PyPI',
-      'mypy --strict',
-    ],
-    repositoryUrl: 'https://github.com/MaciejZiel/pytest-queryguard',
-    repositoryLabel: 'Source code',
-    repositoryNote:
-      'Install with pip install pytest-queryguard. Source, changelog, documentation and design notes are in the repository.',
-    stageLabel: 'Published package',
-    status: 'v0.4.0 on PyPI / open source',
-    year: '2026',
-    theme: 'steel',
-    visualization: 'query-log',
-    metrics: [
-      { label: 'Release', value: 'v0.4.0 on PyPI' },
-      { label: 'Quality bar', value: 'mypy --strict, coverage-gated CI' },
-      { label: 'Runs on', value: 'Python 3.10-3.14, SQLAlchemy 2' },
-    ],
-    artifactTitle: 'How a failing test is found',
-    artifactSummary:
-      'The plugin listens to SQLAlchemy events, groups the statements of each test, and judges them after the test body has run.',
-    artifactLanes: [
-      {
-        label: 'Collect',
-        summary: 'Every statement a test sends is recorded with the line of code that caused it.',
-        items: ['SQLAlchemy events', 'Per-test log', 'Call sites'],
-      },
-      {
-        label: 'Judge',
-        summary: 'Repeated statements and budget overruns become readable failures.',
-        items: ['N+1 detection', 'Query budgets', 'Fix suggestions'],
-      },
-      {
-        label: 'Verify',
-        summary: 'Optionally, the database itself says whether a query reads a whole table.',
-        items: ['EXPLAIN in a savepoint', 'Missing-index hints', 'asyncpg support'],
       },
     ],
   },
@@ -404,6 +407,88 @@ export const projectRail: ProjectRailItem[] = [
   },
 ]
 
+// Pull requests merged into other people's projects. Star counts come from github-stars.json,
+// which a weekly workflow (.github/workflows/update-stars.yml) refreshes.
+export const openSourceContributions: OpenSourceContribution[] = [
+  {
+    project: 'ArchiveBox',
+    repository: 'ArchiveBox/ArchiveBox',
+    title: 'Load crawl stop reason inputs once for the crawl admin list',
+    url: 'https://github.com/ArchiveBox/ArchiveBox/pull/2017',
+    merged: '2026-12-11',
+  },
+  {
+    project: 'django-debug-toolbar',
+    repository: 'django-commons/django-debug-toolbar',
+    title: 'Read only the History panel data when refreshing the history',
+    url: 'https://github.com/django-commons/django-debug-toolbar/pull/2550',
+    merged: '2026-12-13',
+  },
+  {
+    project: 'DjangoBlog',
+    repository: 'liangliangyy/DjangoBlog',
+    title: 'Fix N+1 queries in the category navigation menu',
+    url: 'https://github.com/liangliangyy/DjangoBlog/pull/1039',
+    merged: '2026-12-16',
+  },
+  {
+    project: 'Toga (BeeWare)',
+    repository: 'beeware/toga',
+    title: 'Report altitude and accuracy of locations as a GeoPosition',
+    url: 'https://github.com/beeware/toga/pull/4961',
+    merged: '2026-12-14',
+  },
+  {
+    project: 'SQLAdmin',
+    repository: 'smithyhq/sqladmin',
+    title: 'Run arbitrary queries in a worker thread for sync sessions',
+    url: 'https://github.com/smithyhq/sqladmin/pull/1182',
+    merged: '2026-12-14',
+  },
+  {
+    project: 'SQLAdmin',
+    repository: 'smithyhq/sqladmin',
+    title: 'Load form relations before on_model_change for sync sessions',
+    url: 'https://github.com/smithyhq/sqladmin/pull/1183',
+    merged: '2026-12-14',
+  },
+  {
+    project: 'pretix',
+    repository: 'pretix/pretix',
+    title: 'Avoid one event query per row in organizer-level order and invoice lists',
+    url: 'https://github.com/pretix/pretix/pull/6856',
+    merged: '2026-12-18',
+  },
+  {
+    project: 'Galaxy',
+    repository: 'galaxyproject/galaxy',
+    title: 'Load dataset relationships with the history export query',
+    url: 'https://github.com/galaxyproject/galaxy/pull/25378',
+    merged: '2026-12-16',
+  },
+  {
+    project: 'Spirit',
+    repository: 'nitely/Spirit',
+    title: 'Load topic categories with the topic lists',
+    url: 'https://github.com/nitely/Spirit/pull/355',
+    merged: '2026-12-17',
+  },
+  {
+    project: 'django-comments-xtd',
+    repository: 'danirus/django-comments-xtd',
+    title: 'Avoid per-comment queries in the comment list API',
+    url: 'https://github.com/danirus/django-comments-xtd/pull/600',
+    merged: '2026-12-11',
+  },
+  {
+    project: 'ephios',
+    repository: 'ephios-dev/ephios',
+    title: 'Load users, content types and objects in bulk in the log view',
+    url: 'https://github.com/ephios-dev/ephios/pull/1998',
+    merged: '2026-12-14',
+  },
+]
+
 export const selfHostedDemos: SelfHostedDemos = {
   label: 'Self-hosted demos',
   statusLabel: 'System status',
@@ -442,14 +527,14 @@ export const projectDisplayName = (name: string) =>
 
 export const projectHighlights = [
   {
+    name: 'pytest-queryguard',
+    description: 'A pytest plugin on PyPI that turns N+1 queries into failing tests, for SQLAlchemy and Django.',
+    anchorId: projectAnchorId('pytest-queryguard'),
+  },
+  {
     name: 'Undercut',
     description: 'A Formula 1 stats and analysis site with race replay, a prediction game and an event-driven Django backend.',
     anchorId: projectAnchorId('Undercut'),
-  },
-  {
-    name: 'pytest-queryguard',
-    description: 'A published pytest plugin that turns N+1 queries and missing indexes into failing tests.',
-    anchorId: projectAnchorId('pytest-queryguard'),
   },
   {
     name: 'Contrail',

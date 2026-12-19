@@ -95,3 +95,12 @@ export interface ContactMethod {
   href: string
   icon: IconName
 }
+
+export interface OpenSourceContribution {
+  project: string
+  /** owner/name on GitHub; its star count is in github-stars.json. */
+  repository: string
+  title: string
+  url: string
+  merged: string
+}

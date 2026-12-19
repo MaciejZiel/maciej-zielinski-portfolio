@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-19",
+  "stars": {
+    "ArchiveBox/ArchiveBox": 29236,
+    "django-commons/django-debug-toolbar": 8382,
+    "liangliangyy/DjangoBlog": 7423,
+    "beeware/toga": 5433,
+    "smithyhq/sqladmin": 2873,
+    "pretix/pretix": 2599,
+    "galaxyproject/galaxy": 1920,
+    "nitely/Spirit": 1186,
+    "danirus/django-comments-xtd": 619,
+    "ephios-dev/ephios": 31
+  }
+}

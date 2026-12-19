@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useReduceMotion } from '../../hooks/useMotionPreference'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import type { ContactMethod } from '../../types/portfolio'
 import { Icon } from '../ui/Icon'
@@ -9,6 +9,32 @@ import { useAmbientActivity } from '../../hooks/useAmbientActivity'
 
 interface ContactSectionProps {
   contactMethods: ContactMethod[]
+}
+
+// Copies the address so a visitor on a machine without a mail client still leaves with it.
+function CopyAddress({ address }: { address: string }) {
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return
+    const timer = window.setTimeout(() => setCopied(false), 1800)
+    return () => window.clearTimeout(timer)
+  }, [copied])
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(address)
+      setCopied(true)
+    } catch {
+      window.location.href = `mailto:${address}`
+    }
+  }
+
+  return (
+    <button type="button" className="contact-copy" data-copied={copied} onClick={copy}>
+      <span aria-live="polite">{copied ? 'Copied to clipboard' : 'Copy address'}</span>
+    </button>
+  )
 }
 
 export function ContactSection({ contactMethods }: ContactSectionProps) {
@@ -70,6 +96,7 @@ export function ContactSection({ contactMethods }: ContactSectionProps) {
                     <Icon name={method.icon} className="contact-section__icon-svg" />
                   </span>
                 </a>
+                {method.href.startsWith('mailto:') ? <CopyAddress address={method.value} /> : null}
               </MotionReveal>
             )
           })}

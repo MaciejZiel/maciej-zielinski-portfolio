@@ -3,6 +3,7 @@ import { motion, type MotionValue } from 'framer-motion'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { Icon } from '../ui/Icon'
 import { MotionToggle } from './MotionToggle'
+import { CommandPaletteTrigger } from '../ui/CommandPalette'
 
 interface SiteHeaderProps {
   name: string
@@ -67,6 +68,7 @@ export function SiteHeader({
             ))}
           </div>
 
+          <CommandPaletteTrigger />
           <MotionToggle />
         </div>
       </div>

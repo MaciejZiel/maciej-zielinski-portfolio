@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion'
-import { useRef } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useRef, useState } from 'react'
 
 import type { FeaturedProject } from '../../types/portfolio'
 import { projectDisplayName } from '../../data/portfolio'
@@ -197,6 +197,12 @@ const queryRows = [
   ...[1, 2, 3, 4].map((id) => ({ sql: `SELECT … FROM customers WHERE id = ${id}`, repeat: true })),
   { sql: 'SELECT … FROM payments', repeat: false },
 ]
+// With the fix (selectinload) the four lazy loads become one IN query.
+const fixedRows = [
+  queryRows[0],
+  { sql: 'SELECT … customers WHERE id IN (…)', repeat: false },
+  queryRows[queryRows.length - 1],
+]
 const queryRowY = (index: number) => 40 + index * 19
 const repeatedRows = queryRows.filter((row) => row.repeat).length
 
@@ -205,9 +211,10 @@ const fit = (text: string, perChar: number) => ({ textLength: text.length * perC
 const MONO = 7.2 // advance of 12px mono text
 const NOTE = 7.68 // the same with the 0.04em letter spacing used by notes
 
-function QueryLog({ project, activeLane, reduceMotion }: ProjectDiagramProps & { reduceMotion: boolean }) {
+function QueryLog({ project, activeLane, reduceMotion, fixed }: ProjectDiagramProps & { reduceMotion: boolean; fixed: boolean }) {
   const transition = reduceMotion ? { duration: 0 } : { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const }
-  const shown = (lane: number) => (activeLane === lane ? 1 : 0)
+  const shown = (lane: number) => (!fixed && activeLane === lane ? 1 : 0)
+  const rows = fixed ? fixedRows : queryRows
 
   return (
     <svg
@@ -216,25 +223,35 @@ function QueryLog({ project, activeLane, reduceMotion }: ProjectDiagramProps & {
       role="img"
       aria-label={`${projectDisplayName(project.name)} query log and plan`}
     >
-      <text className="query-note" x="14" y="14" {...fit(`TEST LOG / ${queryRows.length} STATEMENTS`, NOTE)}>TEST LOG / {queryRows.length} STATEMENTS</text>
+      <text className="query-note" x="14" y="14" {...fit(`TEST LOG / ${rows.length} STATEMENTS`, NOTE)}>TEST LOG / {rows.length} STATEMENTS</text>
       <path className="query-log-rule" d="M14 22H294M306 8V150" />
-      {queryRows.map((row, index) => {
-        const hot = activeLane === 1 && row.repeat
-        const focus = activeLane === 2 && index === 0
-        const dim = (activeLane === 1 && !row.repeat) || (activeLane === 2 && index !== 0)
+      <AnimatePresence initial={false}>
+      {rows.map((row, index) => {
+        const hot = !fixed && activeLane === 1 && row.repeat
+        const focus = !fixed && activeLane === 2 && index === 0
+        const dim = !fixed && ((activeLane === 1 && !row.repeat) || (activeLane === 2 && index !== 0))
+        const joined = fixed && index === 1
         return (
           <motion.g
             key={row.sql}
-            className={`query-row${hot ? ' query-row--hot' : ''}${focus ? ' query-row--focus' : ''}`}
-            initial={reduceMotion ? false : { opacity: 0, x: -10 }}
-            animate={{ opacity: dim ? 0.8 : 1, x: 0 }}
-            transition={reduceMotion ? { duration: 0 } : { duration: 0.45, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className={`query-row${hot ? ' query-row--hot' : ''}${focus || joined ? ' query-row--focus' : ''}`}
+            initial={reduceMotion ? false : { opacity: 0, x: -10, y: queryRowY(index) - queryRowY(0) }}
+            animate={{ opacity: dim ? 0.8 : 1, x: 0, y: queryRowY(index) - queryRowY(0) }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 10, transition: { duration: 0.25 } }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.45, delay: fixed ? 0.1 : index * 0.05, ease: [0.22, 1, 0.36, 1] }}
           >
-            <text className="query-row__no" x="14" y={queryRowY(index)}>{String(index + 1).padStart(2, '0')}</text>
-            <text x="36" y={queryRowY(index)} {...fit(row.sql, MONO)}>{row.sql}</text>
+            <text className="query-row__no" x="14" y={queryRowY(0)}>{String(index + 1).padStart(2, '0')}</text>
+            <text x="36" y={queryRowY(0)} {...fit(row.sql, MONO)}>{row.sql}</text>
           </motion.g>
         )
       })}
+      </AnimatePresence>
+      <motion.g initial={false} animate={{ opacity: fixed ? 1 : 0 }} transition={transition}>
+        <text className="query-big query-big--fixed" x="318" y="80">{fixedRows.length}</text>
+        <text className="query-note" x="318" y="102" {...fit('STATEMENTS', NOTE)}>STATEMENTS</text>
+        <text className="query-note" x="318" y="118" {...fit('AFTER THE FIX', NOTE)}>AFTER THE FIX</text>
+        <text className="query-note query-verdict query-verdict--fixed" x="318" y="138" {...fit('TEST PASSES', NOTE)}>TEST PASSES</text>
+      </motion.g>
       <motion.path
         className="query-bracket"
         d={`M7 ${queryRowY(1) - 11}H2V${queryRowY(repeatedRows) + 5}H7`}
@@ -287,6 +304,7 @@ function QueryLog({ project, activeLane, reduceMotion }: ProjectDiagramProps & {
 
 export function ProjectDiagram({ project, activeLane }: ProjectDiagramProps) {
   const reduceMotion = useReduceMotion()
+  const [fixed, setFixed] = useState(false)
   const diagramRef = useRef<HTMLDivElement>(null)
   const isVisible = useAmbientActivity(diagramRef)
 
@@ -294,11 +312,24 @@ export function ProjectDiagram({ project, activeLane }: ProjectDiagramProps) {
     <div ref={diagramRef} className={`project-diagram project-diagram--${project.theme}${project.visualization ? ` project-diagram--${project.visualization}` : ''}`} data-reduced={reduceMotion}>
       <div className="project-diagram__visual" aria-hidden="true">
       {project.visualization === 'flight-route' ? <FlightRoute project={project} activeLane={activeLane} isVisible={isVisible} reduceMotion={reduceMotion ?? false} /> : null}
-      {project.visualization === 'query-log' ? <QueryLog project={project} activeLane={activeLane} isVisible={isVisible} reduceMotion={reduceMotion ?? false} /> : null}
+      {project.visualization === 'query-log' ? <QueryLog project={project} activeLane={activeLane} isVisible={isVisible} reduceMotion={reduceMotion ?? false} fixed={fixed} /> : null}
       {project.theme === 'steel' && !project.visualization ? <FlowNodes project={project} activeLane={activeLane} isVisible={isVisible} reduceMotion={reduceMotion ?? false} /> : null}
       {project.theme === 'signal' ? <Waveform project={project} activeLane={activeLane} isVisible={isVisible} reduceMotion={reduceMotion ?? false} /> : null}
       {project.theme === 'track' ? <DomainMap project={project} activeLane={activeLane} reduceMotion={reduceMotion ?? false} /> : null}
       </div>
+      {project.visualization === 'query-log' ? (
+        <button
+          type="button"
+          className="query-fix-toggle"
+          aria-pressed={fixed}
+          onClick={() => setFixed((value) => !value)}
+        >
+          <code>{fixed ? 'Undo: back to lazy loading' : 'Apply the fix: selectinload(Order.customer)'}</code>
+          <span className="query-fix-toggle__count" aria-live="polite">
+            {fixed ? `${fixedRows.length} statements` : `${queryRows.length} statements`}
+          </span>
+        </button>
+      ) : null}
     </div>
   )
 }

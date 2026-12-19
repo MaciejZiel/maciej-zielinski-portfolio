@@ -79,6 +79,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100svh;
   overflow-x: clip;
   color: var(--color-text);
   background: var(--color-bg);
@@ -111,6 +112,7 @@ svg {
 
 #root {
   min-height: 100vh;
+  min-height: 100svh;
   width: 100%;
   overflow-x: clip;
 }
