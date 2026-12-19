@@ -58,8 +58,40 @@ function staticShell(): Plugin {
     '</ul></main></div>',
   ].join('\n')
 
+  const md = (text: string) => text.replace(/([\\[\]])/g, '\\$1')
+  const llms = [
+    `# ${profile.name}`,
+    '',
+    `> ${profile.summary}`,
+    '',
+    profile.availability,
+    '',
+    '## Projects',
+    '',
+    ...featuredProjects.map(
+      (p) => `- [${md(p.name)}](${p.repositoryUrl}): ${p.headline}${p.liveDemoUrl ? ` Live: ${p.liveDemoUrl}` : ''}`,
+    ),
+    '',
+    '## Open source: fixes merged into other projects',
+    '',
+    ...contributions.map((c) => `- [${md(c.project)}: ${md(c.title)}](${c.url})`),
+    '',
+    '## Contact',
+    '',
+    ...contactMethods.map((m) => `- [${md(m.label)}](${m.href}): ${m.value}`),
+    '',
+    '## Optional',
+    '',
+    ...projectRail.map((p) => `- [${md(p.name)}](${p.href}): ${p.description}`),
+    '',
+  ].join('\n')
+
   return {
     name: 'static-shell',
+    generateBundle() {
+      // The same summary in Markdown for language models (https://llmstxt.org).
+      this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llms })
+    },
     transformIndexHtml(source) {
       if (!source.includes('<!-- static-shell -->')) throw new Error('index.html lost its <!-- static-shell --> marker')
       return source.replace('<!-- static-shell -->', html)
