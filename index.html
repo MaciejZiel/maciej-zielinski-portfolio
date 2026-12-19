@@ -11,18 +11,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Maciej Zieliński, Python backend developer in Warsaw. Author of pytest-queryguard, a pytest plugin that catches N+1 queries, plus APIs and applied AI projects."
+      content="Maciej Zieliński, Python backend developer in Warsaw. Author of pytest-queryguard, which catches N+1 queries in SQLAlchemy and Django tests, with fixes merged into ArchiveBox and django-debug-toolbar."
     />
     <link rel="canonical" href="https://maciejzielinski.dev/" />
     <meta name="theme-color" content="#0c100f" />
     <meta name="robots" content="index,follow" />
     <meta
       property="og:title"
-      content="Maciej Zieliński | Software Engineer"
+      content="Maciej Zieliński | Python Backend Developer, Warsaw"
     />
     <meta
       property="og:description"
-      content="Portfolio of Maciej Zieliński focused on Python backend development, APIs, and practical AI systems."
+      content="Python backend developer in Warsaw. Author of pytest-queryguard, which catches N+1 queries in SQLAlchemy and Django tests, with fixes merged into ArchiveBox, django-debug-toolbar and other open-source projects."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Maciej Zieliński" />
@@ -36,38 +36,48 @@
     />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Maciej Zieliński | Software Engineer" />
+    <meta name="twitter:title" content="Maciej Zieliński | Python Backend Developer, Warsaw" />
     <meta
       name="twitter:description"
-      content="Portfolio of Maciej Zieliński focused on Python backend development, APIs, and practical AI systems."
+      content="Python backend developer in Warsaw. Author of pytest-queryguard, which catches N+1 queries in SQLAlchemy and Django tests, with fixes merged into ArchiveBox, django-debug-toolbar and other open-source projects."
     />
     <meta name="twitter:image" content="https://maciejzielinski.dev/og-image.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Maciej Zieliński",
-        "alternateName": "Maciej Zieliński Portfolio",
-        "url": "https://maciejzielinski.dev/"
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Maciej Zieliński",
-        "url": "https://maciejzielinski.dev/",
-        "jobTitle": "Software Engineer",
-        "description": "Python backend developer and Computer Science student at PJATK in Warsaw, working on APIs, testing tools and applied AI.",
-        "knowsAbout": ["Python", "Backend development", "SQLAlchemy", "pytest", "Applied AI"],
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Polish-Japanese Academy of Information Technology" },
-        "address": { "@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL" },
-        "sameAs": [
-          "https://github.com/MaciejZiel",
-          "https://www.linkedin.com/in/maciej-zieli%C5%84ski-28669b3a4/",
-          "https://dev.to/maciejziel",
-          "https://stackoverflow.com/users/33199657/maciej-zieli%C5%84ski",
-          "https://pypi.org/user/MaciejZiel/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://maciejzielinski.dev/#website",
+            "name": "Maciej Zieliński",
+            "alternateName": "Maciej Zieliński Portfolio",
+            "url": "https://maciejzielinski.dev/"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://maciejzielinski.dev/#profile",
+            "url": "https://maciejzielinski.dev/",
+            "isPartOf": { "@id": "https://maciejzielinski.dev/#website" },
+            "mainEntity": { "@id": "https://maciejzielinski.dev/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://maciejzielinski.dev/#person",
+            "name": "Maciej Zieliński",
+            "url": "https://maciejzielinski.dev/",
+            "jobTitle": "Python Backend Developer",
+            "description": "Python backend developer and Computer Science student at PJATK in Warsaw. Author of pytest-queryguard, a pytest plugin that catches N+1 queries in SQLAlchemy and Django tests.",
+            "knowsAbout": ["Python", "Django", "SQLAlchemy", "PostgreSQL", "FastAPI", "pytest", "Backend development", "Applied AI"],
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "Polish-Japanese Academy of Information Technology" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL" },
+            "sameAs": [
+              "https://github.com/MaciejZiel",
+              "https://www.linkedin.com/in/maciej-zieli%C5%84ski-28669b3a4/",
+              "https://dev.to/maciejziel",
+              "https://stackoverflow.com/users/33199657/maciej-zieli%C5%84ski",
+              "https://pypi.org/user/MaciejZiel/"
+            ]
+          }
         ]
       }
     </script>
@@ -79,40 +89,11 @@
       .static-shell main{max-width:70ch;margin:0 auto}
       .static-shell a{color:#7be4b8}
     </style>
-    <title>Maciej Zieliński | Software Engineer</title>
+    <title>Maciej Zieliński | Python Backend Developer, Warsaw</title>
   </head>
   <body>
     <div id="root">
-      <div class="static-shell">
-      <main>
-        <h1>Maciej Zieliński, Software Engineer</h1>
-        <p>Python backend developer and fourth-year Computer Science student at PJATK in Warsaw. I build reliable backend systems and practical software, with a focus on Python, applied AI, computer vision, and real-time data.</p>
-        <h2>Projects</h2>
-        <ul>
-          <li><a href="https://github.com/MaciejZiel/undercut">Undercut</a>: a Formula 1 stats and analysis site with every season since 1950, race replay and a podium prediction game, on a Django modular monolith with a transactional outbox and a Next.js frontend. Self-hosted, <a href="https://undercut.maciejzielinski.dev">try it live</a>.</li>
-          <li><a href="https://github.com/MaciejZiel/pytest-queryguard">pytest-queryguard</a>: a pytest plugin for SQLAlchemy 2 that fails tests which hide N+1 queries and missing indexes. Published on PyPI.</li>
-          <li><a href="https://github.com/MaciejZiel/contrail">Contrail</a>: a live flight tracker with a WebGL map, dead reckoning, a photo for every aircraft, the full track since take-off and the route ahead, search, airports and filters, on ADSB.lol data. Self-hosted, <a href="https://contrail.maciejzielinski.dev">try it live</a>.</li>
-          <li><a href="https://github.com/MaciejZiel/Reroute">Reroute</a>: live Warsaw trams and buses with delays, with a LightGBM delay model that explains its predictions and shows an 80% range. <a href="https://reroute.maciejzielinski.dev">Try it live</a>.</li>
-          <li><a href="https://github.com/MaciejZiel/clip_to_text">clip_to_text</a>: a FastAPI, FFmpeg and Faster-Whisper transcription service with live job tracking and SRT export.</li>
-        </ul>
-        <h2>More projects</h2>
-        <ul>
-          <li><a href="https://github.com/MaciejZiel/pgqueue">pgqueue</a>: a PostgreSQL job queue with SKIP LOCKED, leases, retries and an admin dashboard.</li>
-          <li><a href="https://github.com/MaciejZiel/plan-bot">plan-bot</a>: a Discord and Telegram timetable bot fed by ICS calendars.</li>
-          <li><a href="https://github.com/MaciejZiel/firm-radar">firm-radar</a>: Polish company profiles from public registries, with change tracking.</li>
-          <li><a href="https://github.com/MaciejZiel/Motorsport_API">Motorsport_API</a>: a Dockerized API for seasons, teams, drivers and race results with JWT authentication and OpenAPI documentation.</li>
-          <li><a href="https://github.com/MaciejZiel/hand_gesture_control">hand_gesture_control</a>: gesture control with OpenCV and MediaPipe.</li>
-        </ul>
-        <p>Self-hosted demos: <a href="https://status.maciejzielinski.dev">system status</a>.</p>
-        <h2>Links</h2>
-        <ul>
-          <li><a href="https://github.com/MaciejZiel">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/maciej-zieli%C5%84ski-28669b3a4/">LinkedIn</a></li>
-          <li><a href="https://dev.to/maciejziel">dev.to</a></li>
-          <li><a href="https://pypi.org/user/MaciejZiel/">PyPI</a></li>
-        </ul>
-      </main>
-      </div>
+      <!-- static-shell -->
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
