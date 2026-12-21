@@ -50,7 +50,9 @@ function staticShell(): Plugin {
     '</ul><h2>Open source: fixes merged into other projects</h2><ul>',
     ...contributions.map((c) => `<li>${esc(c.project)}: ${link(c.url, c.title)}</li>`),
     '</ul><h2>More projects</h2><ul>',
-    ...projectRail.map((p) => `<li>${link(p.href, p.name)}: ${esc(p.description)}</li>`),
+    ...projectRail.map(
+      (p) => `<li>${link(p.href, p.name)}: ${esc(p.description)}${p.liveDemoUrl ? ` ${link(p.liveDemoUrl, 'Live demo')}.` : ''}</li>`,
+    ),
     // email_off: Cloudflare would otherwise obfuscate the address and inject a render-blocking decoder script.
     '</ul><h2>Contact</h2><!--email_off--><ul>',
     ...contactMethods.map((m) => `<li>${link(m.href, `${m.label}: ${m.value}`)}</li>`),
