@@ -51,11 +51,12 @@ function staticShell(): Plugin {
     ...contributions.map((c) => `<li>${esc(c.project)}: ${link(c.url, c.title)}</li>`),
     '</ul><h2>More projects</h2><ul>',
     ...projectRail.map((p) => `<li>${link(p.href, p.name)}: ${esc(p.description)}</li>`),
-    '</ul><h2>Contact</h2><ul>',
+    // email_off: Cloudflare would otherwise obfuscate the address and inject a render-blocking decoder script.
+    '</ul><h2>Contact</h2><!--email_off--><ul>',
     ...contactMethods.map((m) => `<li>${link(m.href, `${m.label}: ${m.value}`)}</li>`),
     `<li>${link('https://dev.to/maciejziel', 'dev.to')}</li>`,
     `<li>${link('https://pypi.org/user/MaciejZiel/', 'PyPI')}</li>`,
-    '</ul></main></div>',
+    '</ul><!--/email_off--></main></div>',
   ].join('\n')
 
   const md = (text: string) => text.replace(/([\\[\]])/g, '\\$1')
