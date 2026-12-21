@@ -386,6 +386,18 @@ export const projectRail: ProjectRailItem[] = [
     liveDemoUrl: 'https://gravity.maciejzielinski.dev',
   },
   {
+    name: 'Hydrogen orbitals',
+    description:
+      'Hydrogen orbitals as a million points sampled from |ψ|², with superpositions that evolve in time; WebGL2 in the browser, PySide6 on the desktop.',
+    href: 'https://github.com/MaciejZiel/quantum_orbital_visualizer',
+    liveDemoUrl: 'https://quantum.maciejzielinski.dev',
+  },
+  {
+    name: 'Kto tu śpiewa?',
+    description: 'An Android app that names Polish birds from their song, offline, with an atlas of the species you have heard.',
+    href: 'https://ktotuspiewa.maciejzielinski.dev',
+  },
+  {
     name: 'plan-bot',
     description: 'A Discord and Telegram bot that answers timetable questions from an ICS feed.',
     href: 'https://github.com/MaciejZiel/plan-bot',
