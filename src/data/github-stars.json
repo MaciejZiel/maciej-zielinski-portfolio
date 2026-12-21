@@ -10,6 +10,7 @@
     "galaxyproject/galaxy": 1920,
     "nitely/Spirit": 1186,
     "danirus/django-comments-xtd": 619,
-    "ephios-dev/ephios": 31
+    "ephios-dev/ephios": 31,
+    "apache/superset": 76041
   }
 }

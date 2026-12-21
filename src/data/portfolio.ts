@@ -423,6 +423,13 @@ export const projectRail: ProjectRailItem[] = [
 // which a weekly workflow (.github/workflows/update-stars.yml) refreshes.
 export const openSourceContributions: OpenSourceContribution[] = [
   {
+    project: 'Apache Superset',
+    repository: 'apache/superset',
+    title: 'Select the columns that list properties read in five list APIs (chart list: 133 to 55 queries)',
+    url: 'https://github.com/apache/superset/pull/47365',
+    merged: '2026-12-21',
+  },
+  {
     project: 'ArchiveBox',
     repository: 'ArchiveBox/ArchiveBox',
     title: 'Load crawl stop reason inputs once for the crawl admin list',
