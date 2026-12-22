@@ -275,10 +275,8 @@ export const featuredProjects: FeaturedProject[] = [
       'GTFS-Realtime',
       'Docker',
     ],
-    repositoryUrl: 'https://github.com/MaciejZiel/Reroute',
-    repositoryLabel: 'Source code',
     repositoryNote:
-      'Includes the LightGBM delay model with a persistence baseline, per-prediction explanations and a documented evaluation, plus the live app, the collector and the training pipeline.',
+      'The source is private. The app includes the LightGBM delay model with a persistence baseline, per-prediction explanations and a documented evaluation, plus the live app, the collector and the training pipeline.',
     liveDemoUrl: 'https://reroute.maciejzielinski.dev',
     stageLabel: 'Transit pipeline',
     status: 'Live demo / self-hosted',

@@ -211,19 +211,21 @@ export function ProjectShowcase({ index, project }: ProjectShowcaseProps) {
                       />
                     </a>
                   ) : null}
-                  <a
-                    className="project-showcase__link"
-                    href={project.repositoryUrl}
-                    rel="noreferrer"
-                    target="_blank"
-                    aria-label={`${project.repositoryLabel} for ${project.name.replaceAll('_', ' ')} (opens in a new tab)`}
-                  >
-                    <span>{project.repositoryLabel}</span>
-                    <Icon
-                      name="arrow-up-right"
-                      className="project-showcase__link-icon"
-                    />
-                  </a>
+                  {project.repositoryUrl ? (
+                    <a
+                      className="project-showcase__link"
+                      href={project.repositoryUrl}
+                      rel="noreferrer"
+                      target="_blank"
+                      aria-label={`${project.repositoryLabel ?? 'Source code'} for ${project.name.replaceAll('_', ' ')} (opens in a new tab)`}
+                    >
+                      <span>{project.repositoryLabel}</span>
+                      <Icon
+                        name="arrow-up-right"
+                        className="project-showcase__link-icon"
+                      />
+                    </a>
+                  ) : null}
                 </div>
                 {project.repositoryNote ? (
                   <p className="project-showcase__note">{project.repositoryNote}</p>

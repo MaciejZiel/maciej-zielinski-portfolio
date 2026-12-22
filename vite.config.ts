@@ -45,7 +45,7 @@ function staticShell(): Plugin {
     '<h2>Projects</h2><ul>',
     ...featuredProjects.map(
       (p) =>
-        `<li>${link(p.repositoryUrl, p.name)}: ${esc(p.headline)}${p.liveDemoUrl ? ` ${link(p.liveDemoUrl, 'Live demo')}.` : ''}</li>`,
+        `<li>${link(p.repositoryUrl ?? p.liveDemoUrl ?? 'https://maciejzielinski.dev', p.name)}: ${esc(p.headline)}${p.liveDemoUrl ? ` ${link(p.liveDemoUrl, 'Live demo')}.` : ''}</li>`,
     ),
     '</ul><h2>Open source: fixes merged into other projects</h2><ul>',
     ...contributions.map((c) => `<li>${esc(c.project)}: ${link(c.url, c.title)}</li>`),
@@ -72,7 +72,7 @@ function staticShell(): Plugin {
     '## Projects',
     '',
     ...featuredProjects.map(
-      (p) => `- [${md(p.name)}](${p.repositoryUrl}): ${p.headline}${p.liveDemoUrl ? ` Live: ${p.liveDemoUrl}` : ''}`,
+      (p) => `- [${md(p.name)}](${p.repositoryUrl ?? p.liveDemoUrl ?? 'https://maciejzielinski.dev'}): ${p.headline}${p.liveDemoUrl ? ` Live: ${p.liveDemoUrl}` : ''}`,
     ),
     '',
     '## Open source: fixes merged into other projects',

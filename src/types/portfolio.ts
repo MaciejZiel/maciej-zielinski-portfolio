@@ -49,8 +49,9 @@ export interface FeaturedProject {
   outcome: string
   details: string[]
   technologies: string[]
-  repositoryUrl: string
-  repositoryLabel: string
+  /** Absent for a project whose source is private. */
+  repositoryUrl?: string
+  repositoryLabel?: string
   repositoryNote?: string
   liveDemoUrl?: string
   stageLabel: string

@@ -45,12 +45,12 @@ function buildCommands(onCopied: () => void): Command[] {
       hint: 'new tab',
       run: () => open(project.liveDemoUrl!),
     })),
-    ...featuredProjects.map((project) => ({
+    ...featuredProjects.filter((project) => project.repositoryUrl).map((project) => ({
       id: `repo-${project.name}`,
       group: 'Open',
       label: `${project.name} source`,
       hint: 'GitHub',
-      run: () => open(project.repositoryUrl),
+      run: () => open(project.repositoryUrl!),
     })),
     {
       id: 'copy-email',
