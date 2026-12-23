@@ -335,10 +335,8 @@ export const featuredProjects: FeaturedProject[] = [
       'Caching',
       'SRT Export',
     ],
-    repositoryUrl: 'https://github.com/MaciejZiel/clip_to_text',
-    repositoryLabel: 'Source code',
     stageLabel: 'Transcription pipeline',
-    status: 'Public repo / updated 2026',
+    status: 'Private repo / updated 2026',
     year: '2026',
     theme: 'signal',
     metrics: [
@@ -400,26 +398,18 @@ export const projectRail: ProjectRailItem[] = [
     description: 'A Discord and Telegram bot that answers timetable questions from an ICS feed.',
     href: 'https://github.com/MaciejZiel/plan-bot',
   },
-  {
-    name: 'firm-radar',
-    description: 'Polish company profiles from public registries, with change tracking.',
-    href: 'https://github.com/MaciejZiel/firm-radar',
-  },
-  {
-    name: 'Motorsport_API',
-    description: 'A documented Django REST API for race results, teams, drivers and standings.',
-    href: 'https://github.com/MaciejZiel/Motorsport_API',
-  },
-  {
-    name: 'hand_gesture_control',
-    description: 'OpenCV + MediaPipe gesture control with smoothing and configurable mappings.',
-    href: 'https://github.com/MaciejZiel/hand_gesture_control',
-  },
 ]
 
 // Pull requests merged into other people's projects. Star counts come from github-stars.json,
 // which a weekly workflow (.github/workflows/update-stars.yml) refreshes.
 export const openSourceContributions: OpenSourceContribution[] = [
+  {
+    project: 'pytest',
+    repository: 'pytest-dev/pytest',
+    title: 'Make Pytester.syspathinsert() affect subprocesses',
+    url: 'https://github.com/pytest-dev/pytest/pull/15164',
+    merged: '2026-12-20',
+  },
   {
     project: 'Apache Superset',
     repository: 'apache/superset',
@@ -504,6 +494,48 @@ export const openSourceContributions: OpenSourceContribution[] = [
     url: 'https://github.com/ephios-dev/ephios/pull/1998',
     merged: '2026-12-14',
   },
+  {
+    project: 'django-guardian',
+    repository: 'django-guardian/django-guardian',
+    title: 'Look up orphan object permissions per content type, not per permission',
+    url: 'https://github.com/django-guardian/django-guardian/pull/1080',
+    merged: '2026-12-21',
+  },
+  {
+    project: 'doccano',
+    repository: 'doccano/doccano',
+    title: 'Avoid per-example queries in the example list API',
+    url: 'https://github.com/doccano/doccano/pull/2513',
+    merged: '2026-12-22',
+  },
+  {
+    project: 'django-import-export',
+    repository: 'django-import-export/django-import-export',
+    title: 'Export prefetched querysets with iterator(chunk_size)',
+    url: 'https://github.com/django-import-export/django-import-export/pull/2255',
+    merged: '2026-12-21',
+  },
+  {
+    project: 'pretix',
+    repository: 'pretix/pretix',
+    title: 'Check-in list: avoid loading the event once per row',
+    url: 'https://github.com/pretix/pretix/pull/6915',
+    merged: '2026-12-23',
+  },
+  {
+    project: 'FlaskBB',
+    repository: 'flaskbb/flaskbb',
+    title: 'Avoid per-row queries on the profile topic and post lists',
+    url: 'https://github.com/flaskbb/flaskbb/pull/770',
+    merged: '2026-12-21',
+  },
+  {
+    project: 'django-organizations',
+    repository: 'bennylope/django-organizations',
+    title: 'Load users with the organization_users tag query',
+    url: 'https://github.com/bennylope/django-organizations/pull/323',
+    merged: '2026-12-22',
+  },
 ]
 
 export const selfHostedDemos: SelfHostedDemos = {
@@ -532,10 +564,7 @@ const projectDisplayNames: Record<string, string> = {
   Reroute: 'REROUTE',
   Undercut: 'UNDERCUT',
   clip_to_text: 'CLIP TO TEXT',
-  Motorsport_API: 'MOTORSPORT API',
-  hand_gesture_control: 'HAND GESTURE CONTROL',
   'plan-bot': 'PLAN-BOT',
-  'firm-radar': 'FIRM-RADAR',
   pgqueue: 'PGQUEUE',
 }
 

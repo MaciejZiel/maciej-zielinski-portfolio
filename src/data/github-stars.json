@@ -1,16 +1,22 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "stars": {
-    "apache/superset": 76047,
-    "ArchiveBox/ArchiveBox": 29242,
+    "pytest-dev/pytest": 15015,
+    "apache/superset": 76095,
+    "ArchiveBox/ArchiveBox": 29246,
     "django-commons/django-debug-toolbar": 8380,
     "liangliangyy/DjangoBlog": 7423,
-    "beeware/toga": 5433,
-    "smithyhq/sqladmin": 2874,
+    "beeware/toga": 5434,
+    "smithyhq/sqladmin": 2875,
     "pretix/pretix": 2601,
     "galaxyproject/galaxy": 1920,
     "nitely/Spirit": 1186,
     "danirus/django-comments-xtd": 619,
-    "ephios-dev/ephios": 31
+    "ephios-dev/ephios": 31,
+    "django-guardian/django-guardian": 3925,
+    "doccano/doccano": 10836,
+    "django-import-export/django-import-export": 3340,
+    "flaskbb/flaskbb": 2663,
+    "bennylope/django-organizations": 1363
   }
 }
