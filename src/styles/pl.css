@@ -1,0 +1,53 @@
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/syne/800.css';
+
+/* The Polish page is plain HTML without the app, so it carries only what it needs. */
+:root { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: #090c0b;
+  color: #f3f5f1;
+  font: 400 1.0625rem/1.65 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 72px) 96px;
+}
+
+a { color: #c8f958; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid #c8f958; outline-offset: 4px; }
+
+nav { margin-bottom: clamp(48px, 9vw, 112px); }
+
+h1 {
+  margin: 0;
+  font: 800 clamp(2.25rem, 8vw, 5rem)/1.02 'Syne', sans-serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h2 { margin: 72px 0 16px; font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+p { max-width: 62ch; margin: 0 0 16px; }
+.lead { margin: 24px 0; font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.45; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+li {
+  display: grid;
+  grid-template-columns: minmax(10rem, 16rem) 1fr;
+  gap: 4px 32px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+li > :first-child { justify-self: start; font-weight: 600; }
+li > :last-child { overflow-wrap: anywhere; }
+
+@media (max-width: 40rem) {
+  li { grid-template-columns: 1fr; }
+}

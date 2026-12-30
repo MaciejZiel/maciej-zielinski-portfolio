@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -58,6 +60,7 @@ function staticShell(): Plugin {
     ...contactMethods.map((m) => `<li>${link(m.href, `${m.label}: ${m.value}`)}</li>`),
     `<li>${link('https://dev.to/maciejziel', 'dev.to')}</li>`,
     `<li>${link('https://pypi.org/user/MaciejZiel/', 'PyPI')}</li>`,
+    `<li>${link('/pl/', 'Wersja polska')}</li>`,
     '</ul><!--/email_off--></main></div>',
   ].join('\n')
 
@@ -95,7 +98,14 @@ function staticShell(): Plugin {
       // The same summary in Markdown for language models (https://llmstxt.org).
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llms })
     },
-    transformIndexHtml(source) {
+    transformIndexHtml(source, { path }) {
+      if (path.startsWith('/pl/')) {
+        const rows = contributions.map((c) => `<li><span>${esc(c.project)}</span><span lang="en">${link(c.url, c.title)}</span></li>`)
+        const contact = contactMethods.map((m) => `<li><span>${esc(m.label)}</span>${link(m.href, m.value)}</li>`)
+        return source
+          .replace('<!-- contributions -->', rows.join('\n        '))
+          .replace('<!-- contact -->', `<!--email_off-->${contact.join('\n        ')}<!--/email_off-->`)
+      }
       if (!source.includes('<!-- static-shell -->')) throw new Error('index.html lost its <!-- static-shell --> marker')
       return source.replace('<!-- static-shell -->', html)
     },
@@ -117,6 +127,10 @@ function sitemap(): Plugin {
     <loc>https://maciejzielinski.dev/</loc>
     <lastmod>${today}</lastmod>
   </url>
+  <url>
+    <loc>https://maciejzielinski.dev/pl/</loc>
+    <lastmod>${today}</lastmod>
+  </url>
 </urlset>
 `,
       })
@@ -127,4 +141,9 @@ function sitemap(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), liveServices(), staticShell(), sitemap()],
+  build: {
+    rollupOptions: {
+      input: ['index.html', 'pl/index.html'].map((page) => fileURLToPath(new URL(page, import.meta.url))),
+    },
+  },
 })

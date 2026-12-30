@@ -65,6 +65,7 @@ function PortfolioExperience() {
           <footer className="site-footer">
             <p>{profile.name}</p>
             <p>Software engineering across Python, applied AI, and real-time data.</p>
+            <p><a href="/pl/" hrefLang="pl" lang="pl">Wersja polska</a></p>
           </footer>
         </div>
       </>
