@@ -64,7 +64,7 @@ export const featuredProjects: FeaturedProject[] = [
     challenge:
       'A test can pass while the code behind it sends 101 queries for 100 rows. The hard part was reporting this precisely enough to trust: no noise on harmless repetition, and no race conditions in the cached catalog the index check relies on.',
     outcome:
-      'Version 1.3.0 is on PyPI with CI across Python 3.10 to 3.14 and Django 5.2 to 6.1. Running it on the test suites of other open-source projects found N+1 queries that were fixed upstream, in pretix, Galaxy, ArchiveBox and django-debug-toolbar among others.',
+      'Version 1.6.0 is on PyPI with CI across Python 3.10 to 3.15 and Django 5.2 to 6.1. Running it on the test suites of other open-source projects found N+1 queries that were fixed upstream, in Apache Superset, pretix, Galaxy, ArchiveBox and django-debug-toolbar among others.',
     details: [
       'N+1 detection, repeated-statement and column-reload checks, and query and time budgets for sync, async, FastAPI and Django test setups, with the call site in every message.',
       'Opt-in missing-index check that proposes the CREATE INDEX, on PostgreSQL 16+, SQLite, MySQL and MariaDB; the database plans each distinct SELECT and the test data is left untouched.',
@@ -86,14 +86,14 @@ export const featuredProjects: FeaturedProject[] = [
     repositoryNote:
       'Install with pip install pytest-queryguard. Source, changelog, documentation and design notes are in the repository.',
     stageLabel: 'Published package',
-    status: 'v1.3.0 on PyPI / open source',
+    status: 'v1.6.0 on PyPI / open source',
     year: '2026',
     theme: 'steel',
     visualization: 'query-log',
     metrics: [
-      { label: 'Release', value: 'v1.3.0 on PyPI' },
+      { label: 'Release', value: 'v1.6.0 on PyPI' },
       { label: 'Quality bar', value: 'mypy --strict, coverage-gated CI' },
-      { label: 'Runs on', value: 'Python 3.10-3.14, SQLAlchemy 2, Django 5.2+' },
+      { label: 'Runs on', value: 'Python 3.10-3.15, SQLAlchemy 2, Django 5.2+' },
     ],
     artifactTitle: 'How a failing test is found',
     artifactSummary:
@@ -535,6 +535,27 @@ export const openSourceContributions: OpenSourceContribution[] = [
     title: 'Load users with the organization_users tag query',
     url: 'https://github.com/bennylope/django-organizations/pull/323',
     merged: '2026-12-22',
+  },
+  {
+    project: 'django-oscar',
+    repository: 'django-oscar/django-oscar',
+    title: 'Avoid per-row queries in two dashboard list views',
+    url: 'https://github.com/django-oscar/django-oscar/pull/4660',
+    merged: '2026-12-24',
+  },
+  {
+    project: 'OpenCVE',
+    repository: 'opencve/opencve',
+    title: 'Load the organizations of a user with one query',
+    url: 'https://github.com/opencve/opencve/pull/856',
+    merged: '2026-12-28',
+  },
+  {
+    project: 'Pygments',
+    repository: 'pygments/pygments',
+    title: 'Add a lexer for Redis commands and redis-cli sessions',
+    url: 'https://github.com/pygments/pygments/pull/3569',
+    merged: '2026-12-26',
   },
 ]
 
