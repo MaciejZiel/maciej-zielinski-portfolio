@@ -432,6 +432,13 @@ export const openSourceContributions: OpenSourceContribution[] = [
     merged: '2026-12-13',
   },
   {
+    project: 'django-silk',
+    repository: 'django-commons/django-silk',
+    title: 'Load the response and SQL time with the requests list page',
+    url: 'https://github.com/django-commons/django-silk/pull/947',
+    merged: '2026-12-30',
+  },
+  {
     project: 'DjangoBlog',
     repository: 'liangliangyy/DjangoBlog',
     title: 'Fix N+1 queries in the category navigation menu',
