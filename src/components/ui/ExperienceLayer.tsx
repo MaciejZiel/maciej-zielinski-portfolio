@@ -31,7 +31,7 @@ interface GlyphTarget {
 const chapterAccents: Record<string, string> = {
   top: '#c8f958',
   about: '#c8f958',
-  steel: '#7be4b8',
+  steel: '#c8f958',
   signal: '#ffb86c',
   vision: '#82b1ff',
   flights: '#f07887',

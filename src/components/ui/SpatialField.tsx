@@ -17,7 +17,7 @@ interface ColorStop {
 const fieldColorAnchors: Array<{ selector: string; rgb: RGB }> = [
   { selector: '#top', rgb: [194, 225, 126] },
   { selector: '#about', rgb: [194, 225, 126] },
-  { selector: '#project-undercut', rgb: [123, 228, 184] },
+  { selector: '#project-undercut', rgb: [200, 249, 88] },
   { selector: '#project-pytest-queryguard', rgb: [242, 215, 107] },
   { selector: '#project-contrail', rgb: [240, 120, 135] },
   { selector: '#project-reroute', rgb: [130, 177, 255] },

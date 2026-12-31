@@ -577,7 +577,7 @@ const projectAccents: Record<string, string> = {
   'pytest-queryguard': '#f2d76b',
   Contrail: '#f07887',
   Reroute: '#82b1ff',
-  Undercut: '#7be4b8',
+  Undercut: '#c8f958',
   clip_to_text: '#ffb86c',
 }
 
