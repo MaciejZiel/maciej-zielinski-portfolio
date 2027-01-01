@@ -455,6 +455,13 @@ export const openSourceContributions: OpenSourceContribution[] = [
   {
     project: 'SQLAdmin',
     repository: 'smithyhq/sqladmin',
+    title: 'Eager-load relationships on dotted list columns',
+    url: 'https://github.com/smithyhq/sqladmin/pull/1173',
+    merged: '2026-12-05',
+  },
+  {
+    project: 'SQLAdmin',
+    repository: 'smithyhq/sqladmin',
     title: 'Run arbitrary queries in a worker thread for sync sessions',
     url: 'https://github.com/smithyhq/sqladmin/pull/1182',
     merged: '2026-12-14',

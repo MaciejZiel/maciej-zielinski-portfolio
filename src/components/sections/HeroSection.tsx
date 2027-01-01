@@ -115,7 +115,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
     >
       <motion.div className="hero-masthead" data-name-bursting={nameBurst ? 'true' : undefined} data-name-revealed={nameRevealComplete ? 'true' : undefined} style={reduceMotion ? undefined : { y: nameScrollY, scale: nameScale, rotate: nameRotate }}>
         <h1 ref={nameRef} id="hero-name" className="hero-name" aria-label={profile.name}>
-          <button className="hero-name__button" type="button" aria-label={`Burst the lettering of ${profile.name}`} onClick={handleNameClick}>
+          <button className="hero-name__button" type="button" aria-label={`${profile.name}. Burst the lettering`} onClick={handleNameClick}>
           {[firstName, lastName.join(' ')].map((word, index) => (
             <motion.span
               className="hero-name__mask"

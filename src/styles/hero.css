@@ -73,7 +73,7 @@
 .hero-position {
   position: absolute;
   right: 0;
-  bottom: clamp(42px, 6vw, 82px);
+  bottom: calc(clamp(38px, 6vw, 82px) + 18px);
   width: min(22%, 250px);
   padding-left: 20px;
   border-left: 1px solid var(--color-accent);

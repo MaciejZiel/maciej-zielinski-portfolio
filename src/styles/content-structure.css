@@ -154,6 +154,11 @@
 
 .about-section__background span { padding-inline: 7px; color: var(--color-accent); }
 
+/* The three rows share the height of the bio, so both columns end on one line. */
+@media (min-width: 861px) {
+  .about-section__focus { display: grid; grid-auto-rows: 1fr; }
+}
+
 .about-section__focus-item {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);

@@ -201,7 +201,7 @@ export function ProjectShowcase({ index, project }: ProjectShowcaseProps) {
                       href={project.liveDemoUrl}
                       rel="noreferrer"
                       target="_blank"
-                      aria-label={`Try ${project.name.replaceAll('_', ' ')} live (opens in a new tab)`}
+                      aria-label={`Try it live: ${project.name.replaceAll('_', ' ')} (opens in a new tab)`}
                     >
                       <span className="project-showcase__live-dot" aria-hidden="true" />
                       <span>Try it live</span>
