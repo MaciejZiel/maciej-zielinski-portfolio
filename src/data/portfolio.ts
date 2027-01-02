@@ -439,6 +439,13 @@ export const openSourceContributions: OpenSourceContribution[] = [
     merged: '2026-12-30',
   },
   {
+    project: 'Flask-Admin',
+    repository: 'pallets-eco/flask-admin',
+    title: 'Query relation choices once per page in the editable list view (13 to 4 queries)',
+    url: 'https://github.com/pallets-eco/flask-admin/pull/3029',
+    merged: '2027-01-02',
+  },
+  {
     project: 'DjangoBlog',
     repository: 'liangliangyy/DjangoBlog',
     title: 'Fix N+1 queries in the category navigation menu',

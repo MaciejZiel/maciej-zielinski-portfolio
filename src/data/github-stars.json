@@ -6,6 +6,7 @@
     "ArchiveBox/ArchiveBox": 29287,
     "django-commons/django-debug-toolbar": 8381,
     "django-commons/django-silk": 5005,
+    "pallets-eco/flask-admin": 6076,
     "liangliangyy/DjangoBlog": 7418,
     "beeware/toga": 5434,
     "smithyhq/sqladmin": 2878,
